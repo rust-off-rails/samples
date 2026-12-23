@@ -4,7 +4,7 @@
 
 ```
 APP:            offrails_host
-FRAMEWORK:      Rust off Rails 0.7.7 (.offrails/, vendored 2026-12-16)
+FRAMEWORK:      Rust off Rails 0.7.8 (.offrails/, vendored 2026-12-23)
 FRONTEND_MODE:  htmx
 UI_LIBRARY:     none   (none = no JS UI: htmx without islands, or api)
 ISLANDS:        no
