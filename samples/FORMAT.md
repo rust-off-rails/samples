@@ -133,6 +133,8 @@ Samples that own a shared file add anchors of their own for the samples that dep
 | File | Sample | Anchors |
 |------|--------|---------|
 | `src/mailers/mod.rs` | mailer | `mailer mods` (`pub mod <name>_mailer;`) |
+| `src/kernel/mailer.rs` | mailer | `mailer names` (a value `MAILER` accepts), `mailer variants`, `mailer deliver`, `mailer kinds` (another way to deliver: its variant and its arms) |
+| `src/mailers/select.rs` | mailer | `mailer selection` (the arm for that `MAILER` value), `mailer production` (what production uses when `MAILER` is unset) |
 | `src/mailers/previews.rs` | mailer | `previews` (a `Preview { … },` in `PREVIEWS`) |
 | `src/models/auth_event.rs` | auth-core | `auth events` (in `auth_event::record`, before the row is written: every audit event, with `kind`, `user_id` and `meta` in scope) |
 | `src/controllers/auth.rs` | auth-core | `sessions ended` (in `auth::sessions_ended(state, user_id)`, called after every commit that ends sessions); the auth samples' other anchors are listed in their READMEs |
