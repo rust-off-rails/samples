@@ -6,7 +6,8 @@
 #     when a sample listed both mailer and dev-mailbox);
 #   - a real cycle is still refused;
 #   - an optional wire (`when = "<sample>"`) waits until that sample is installed, in either order;
-#   - an anchor matches exactly (`samples: routes` never matches `samples: routes table`).
+#   - an anchor matches exactly (`samples: routes` never matches `samples: routes table`);
+#   - the wire's text further down the file doesn't count as already there.
 # tools/ci.sh runs it first. Exit status: 0 when every check passed.
 set -eu
 
@@ -118,6 +119,12 @@ mkdir -p "$tmp/app/src"
 printf '// samples: routes table\n// samples: routes\n{# samples: routes #}\n' > "$tmp/app/src/r.rs"
 install exact
 check "an anchor matches exactly, not as a prefix" "2" "$(grep -n "a route" "$tmp/app/src/r.rs" | cut -d: -f1)"
+
+app
+mkdir -p "$tmp/app/src"
+printf '// samples: routes\nlater\n// a route\n' > "$tmp/app/src/r.rs"
+install exact
+check "the same text below the anchor is not the wire" "1 4" "$(grep -n "a route" "$tmp/app/src/r.rs" | cut -d: -f1 | tr '\n' ' ' | sed 's/ $//')"
 
 [ "$failed" = 0 ] || { echo "install-test: $failed check(s) failed" >&2; exit 1; }
 echo "install-test: all checks passed"
