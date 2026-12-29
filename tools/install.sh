@@ -223,7 +223,7 @@ done
 [ "$problems" = 0 ] || { echo "install: nothing changed ($problems problem(s))" >&2; exit 1; }
 
 # insert_at <file> <anchor> <text-file>: the text's lines above the anchor line, with its indent.
-# Idempotent: when the text's lines already appear together in the file, nothing is inserted.
+# Idempotent: when the text's lines already appear together above the anchor, nothing is inserted.
 # The anchor matches exactly: `samples: routes` is not `samples: routes table`; after it, only the
 # end of the line or the comment's close (`#}`, `*/`, `-->`).
 insert_at() {
@@ -239,7 +239,8 @@ insert_at() {
       while ((getline t < textf) > 0) { text[++tn] = t; if (trim(t) != "") want = want trim(t) "\n" }
       close(textf)
     }
-    FNR == NR { if (trim($0) != "") have = have trim($0) "\n"; next }
+    # Only what stands above the anchor counts: the same words further down are something else.
+    FNR == NR { if (is_anchor($0)) above = 1; if (!above && trim($0) != "") have = have trim($0) "\n"; next }
     FNR == 1 { present = (want == "" || index(have, want) > 0) }
     !done && !present && is_anchor($0) {
       indent = $0; sub(/[^ \t].*$/, "", indent)
